@@ -1,0 +1,332 @@
+/* ---------- Base / Reset ---------- */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  text-decoration: none;
+}
+
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
+  background: #e0e0e0;
+  min-height: 100vh;
+}
+
+.reg-text {
+  margin-top: 15px;
+}
+
+.question-text {
+  font-weight: 600;
+  color: #4a90e2;
+}
+
+/* ---------- Login Page ---------- */
+/* Center the login card on screen */
+.login-body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background: #e0e0e0;
+}
+
+.login-card {
+  background: #fff;
+  width: 320px;
+  padding: 30px 25px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  text-align: center;
+}
+
+.login-card h2 {
+  margin-bottom: 20px;
+}
+
+.login-card label {
+  display: block;
+  text-align: left;
+  margin: 10px 0 5px;
+  font-size: 0.9rem;
+  color: #333;
+}
+
+.login-card input[type="text"],
+.login-card input[type="password"],
+.login-card input[type="email"] {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 15px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 1rem;
+}
+
+.login-card button {
+  width: 100%;
+  padding: 10px;
+  background: #4caf50;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+.login-card button:hover {
+  background: #45a049;
+}
+
+/* ---------- Top Navigation Bar ---------- */
+.topbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 60px;
+  background: #4a90e2;
+  color: #fff;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 20px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+  z-index: 1000;
+}
+
+.topbar h1 {
+  font-size: 1.2rem;
+}
+
+.logout-btn {
+  background: #ff5b5b;
+  color: #fff;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 4px;
+  text-decoration: none;
+  transition: background 0.3s ease;
+}
+.logout-btn:hover {
+  background: #e14c4c;
+}
+
+/* ---------- Notes Container ---------- */
+.notes-container {
+  position: relative;
+  top: 60px;
+  width: 100%;
+  min-height: calc(100vh - 60px);
+  background: #f5f5dc;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  grid-auto-rows: 200px;
+  gap: 20px;
+  padding: 20px;
+}
+
+/* ---------- Note Card ---------- */
+.note-card {
+  position: relative; /* Position context for the delete button */
+  background: #fffa8b;
+  border-radius: 8px;
+  padding: 15px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  word-wrap: break-word;
+  transition: transform 0.1s ease;
+}
+
+.note-card:hover {
+  transform: rotate(-1deg) scale(1.03); /* Hover effect */
+}
+
+/* Note Title */
+.note-card h3 {
+  margin-bottom: 8px;
+  font-size: 1.1rem;
+  color: #333;
+}
+
+/* Note Text */
+.note-card p {
+  flex: 1;
+  margin-bottom: 10px;
+  color: #444;
+}
+
+/* Note Date */
+.note-card small {
+  font-size: 0.75rem;
+  color: #666;
+}
+
+/* Delete Button */
+.delete-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: #ff5b5b;
+  color: white;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  cursor: pointer;
+  opacity: 0; /* Hidden by default */
+  transition: opacity 0.3s ease;
+}
+
+/* Show the delete button when hovering over the note */
+.note-card:hover .delete-btn {
+  opacity: 1; /* Make the button visible when hovered */
+}
+
+.empty-message {
+  grid-column: 1 / -1;
+  text-align: center;
+  color: #666;
+}
+
+/* ---------- Floating Add Button ---------- */
+.fab {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  background: #4a90e2;
+  color: #fff;
+  border: none;
+  border-radius: 50%;
+  width: 60px;
+  height: 60px;
+  font-size: 2rem;
+  cursor: pointer;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+  transition: background 0.3s ease;
+}
+.fab:hover {
+  background: #357abd;
+}
+
+/* ---------- Modal ---------- */
+.modal {
+  display: none; /* hidden by default */
+  position: fixed;
+  z-index: 1000;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+/* Show modal when JS adds 'show' class */
+.modal.show {
+  display: flex;
+}
+
+.modal-content {
+  background: #fff;
+  width: 100%;
+  max-width: 450px;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  position: relative;
+}
+
+/* Modal header */
+.modal-content h2 {
+  text-align: center;
+  margin-bottom: 10px;
+  color: #333;
+  font-size: 1.5rem;
+}
+
+/* Close button */
+.close {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  font-size: 26px;
+  font-weight: bold;
+  color: #333;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.close:hover {
+  color: #4a90e2;
+}
+
+/* Inputs and textarea */
+.modal-content input,
+.modal-content textarea {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 20px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 1rem;
+  font-family: Arial, sans-serif;
+  box-sizing: border-box;
+}
+
+.modal-content input {
+  height: 40px; /* fixed height for title */
+}
+
+.modal-content textarea {
+  min-height: 120px; /* larger for full note */
+  resize: vertical; /* allow user to resize if needed */
+}
+
+.modal-content input:focus,
+.modal-content textarea:focus {
+  outline: none;
+  border-color: #4a90e2;
+}
+
+/* Save button */
+.modal-content button {
+  width: 100%;
+  padding: 12px;
+  background: #4a90e2;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  cursor: pointer;
+  margin-top: 10px;
+  transition: background 0.2s ease;
+}
+
+.modal-content button:hover {
+  background: #357abd;
+}
+
+/* ---------- Toast ---------- */
+.toast {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  background: #4caf50;
+  color: #fff;
+  padding: 12px 18px;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  opacity: 0;
+  animation: fadein 0.5s forwards;
+}
+@keyframes fadein {
+  to {
+    opacity: 1;
+  }
+}
